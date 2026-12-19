@@ -663,6 +663,11 @@ class ProductCreateForm(I18nModelForm):
                     count=b.count,
                     designated_price=b.designated_price,
                 )
+            for mv in self.cleaned_data['copy_from'].meta_values.select_related('property'):
+                instance.meta_values.create(
+                    property=mv.property,
+                    value=mv.value,
+                )
 
             product_copy_data.send(
                 sender=self.event,
